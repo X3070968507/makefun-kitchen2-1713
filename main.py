@@ -8,25 +8,28 @@ Standard library only.
 
 import os
 
-# Concentrate formula in grams. Sections are ordered top -> heart -> base
+# Concentrate formula in grams. Balance notes: violet leaf and Javanol
+# are dosed low because both swamp a blend past a few tenths of a gram;
+# real sandalwood carries the base so the synthetics only extend it, and
+# cypriol stays a smoky accent under the dry cedar, not a second wood. Sections are ordered top -> heart -> base
 # for reading; the mixing steps weigh base first so the volatile top notes
 # spend the least time exposed to air.
 SECTIONS = [
     ("Top", [
-        ("bergamot FCF", 0.40),
+        ("bergamot FCF", 0.42),
         ("cardamom EO", 0.30),
-        ("violet leaf absolute", 0.05),
+        ("violet leaf absolute", 0.03),
     ]),
     ("Heart", [
-        ("Virginia cedarwood", 1.20),
+        ("Virginia cedarwood", 1.25),
         ("alpha-isomethyl ionone (iris)", 0.60),
-        ("cypriol", 0.25),
+        ("cypriol", 0.20),
     ]),
     ("Base", [
-        ("Iso E Super", 2.40),
+        ("Iso E Super", 2.30),
         ("Sandalore", 1.10),
-        ("Javanol", 0.90),
-        ("Australian sandalwood", 0.80),
+        ("Javanol", 0.80),
+        ("Australian sandalwood", 1.00),
         ("Cashmeran", 0.45),
         ("Ambroxan", 0.35),
         ("Suederal LT (leather)", 0.20),
@@ -79,8 +82,12 @@ def validate(text):
     assert abs(concentrate - 9.00) < 0.005, concentrate
     assert abs(batch - 50.00) < 0.005, batch
     assert abs(concentrate / batch - 0.18) < 0.001
-    for name, _ in SECTIONS:
+    totals = [section_total(items) for _, items in SECTIONS]
+    assert totals[0] < totals[1] < totals[2], totals  # top < heart < base
+    for name, items in SECTIONS:
         assert f"{name} (" in text, name
+        for item, grams in items:
+            assert 0 < grams <= 0.30 * concentrate, (item, grams)
     for required in ("Dilution:", "Mix:", "Macerate:", "Safety:",
                      "patch-test"):
         assert required in text, required
