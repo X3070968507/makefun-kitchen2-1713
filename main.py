@@ -53,24 +53,24 @@ def render():
     batch = round(concentrate + ALCOHOL_G, 2)
     strength = concentrate / batch * 100
     lines = [
-        f"Santal-inspired kitchen EDP, {batch:.0f} g at {strength:.0f}% "
-        f"(concentrate {concentrate:.2f} g; 0.01 g scale)",
+        f"Santal-inspired kitchen EDP, {batch:.0f} g at {strength:.0f}%: "
+        "creamy sandalwood, dry cedar, cardamom, soft leather.",
+        f"All weights grams (0.01 g scale); concentrate {concentrate:.2f} g.",
     ]
     for name, items in SECTIONS:
         parts = ", ".join(f"{item} {grams:.2f}" for item, grams in items)
         lines.append(f"{name} ({section_total(items):.2f} g): {parts}.")
     lines += [
         f"Dilution: {concentrate:.2f} g concentrate + {ALCOHOL_G:.2f} g "
-        f"perfumer's alcohol (96% ethanol) = {batch:.2f} g, {strength:.0f}% EDP.",
-        "Mix: warm viscous bases in warm water; weigh base, heart, then "
+        f"perfumer's alcohol = {batch:.2f} g, {strength:.0f}% EDP.",
+        "Mix: warm viscous bases; weigh base, heart, then "
         "top into glass, swirl 1 min, add alcohol, cap, shake.",
-        "Macerate: dark and cool 3-4 weeks, shake daily week 1 then "
-        "weekly; rest 48 h, coffee-filter only if cloudy, bottle in amber "
-        "spray. Sandalwood rounds after week 2.",
-        "Safety: patch-test a drop inside the elbow, wait 24-48 h; stop "
-        "if red/itchy. Check supplier IFRA leave-on limits; keep off "
-        "broken skin/eyes, away from flame. FCF bergamot avoids the "
-        "citrus sun issue; still skip before sunbathing.",
+        "Macerate: dark/cool 3-4 weeks, shake daily week 1, then weekly; "
+        "rest 48 h, coffee-filter only if cloudy, amber spray bottle.",
+        "Safety: patch-test inside the elbow, wait 24-48 h; stop if "
+        "red/itchy. Check supplier IFRA leave-on limits; keep off broken "
+        "skin/eyes, away from flame. FCF bergamot avoids citrus sun "
+        "risk; still skip before sunbathing.",
     ]
     return "\n".join(lines) + "\n"
 
@@ -89,7 +89,7 @@ def validate(text):
         for item, grams in items:
             assert 0 < grams <= 0.30 * concentrate, (item, grams)
     for required in ("Dilution:", "Mix:", "Macerate:", "Safety:",
-                     "patch-test"):
+                     "patch-test", "24-48 h", "IFRA", "grams"):
         assert required in text, required
     assert text.strip(), "empty output"
     assert len(text) <= MAX_CHARS, f"{len(text)} chars over {MAX_CHARS}"
